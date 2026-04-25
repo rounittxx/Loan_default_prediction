@@ -57,7 +57,7 @@ def resample_if_balanced(X_train: pd.DataFrame, y_train: pd.Series) -> Tuple[pd.
     """Apply SMOTE if imblearn is installed, otherwise pass through unchanged."""
     if not IMBLEARN_AVAILABLE or SMOTE is None:
         return X_train, y_train
-    smote = SMOTE(random_state=42, n_jobs=-1)
+    smote = SMOTE(random_state=42)
     X_resampled, y_resampled = smote.fit_resample(X_train, y_train)
     return X_resampled, y_resampled
 
